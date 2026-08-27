@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 430px;
+      padding: 30px 25px;
+      background: white;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(220, 70, 120, 0.2);
+    }
+
+    .heart {
+      font-size: 55px;
+      animation: beat 1.2s infinite;
+    }
+
+    h2 {
+      color: #e75480;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    button {
+      border: none;
+      padding: 13px 28px;
+      margin-top: 15px;
+      border-radius: 30px;
+      background: #e75480;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: #d94370;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #lovePage {
+      animation: fadeIn 0.7s ease;
+    }
+
+    #lovePage h1 {
+      color: #e75480;
+      font-size: 32px;
+    }
+
+    @keyframes beat {
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 25px;
+      animation: floatUp 5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- FIRST PAGE -->
+    <div id="sorryPage">
+
+      <div class="heart">❤️</div>
+
+      <h2>Oru chinna sorry...</h2>
+
+      <p>
+        Sorry… unna hurt pannura maari naan pesitten,
+        adhu thappu dhaan. Aana sila vishayangal enakku
+        romba doubt-ahum, overthinking-ahum aayiduchu.
+        Adhanala kovathula react pannitten.
+        Unna blame panna naan appadi pesala…
+        en manasula irundha bayathayum confusion-ayum
+        eppadi sollanumnu theriyama pochu.
+      </p>
+
+      <button onclick="showNext()">
+        Okay ❤️
+      </button>
+
+    </div>
+
+
+    <!-- SECOND PAGE -->
+    <div id="lovePage" class="hidden">
+
+      <div class="heart">🥺❤️</div>
+
+      <h1>Love You ❤️</h1>
+
+      <p>
+        Namma rendu perukkum misunderstandings varalaam…
+        sanda kooda varalaam…
+        aana enakku nee romba important.
+      </p>
+
+      <p>
+        Unna hurt panna enakku pidikkadhu.
+        Enna purinjukka try pannu…
+        naanum unna purinjukka try panren. ❤️
+      </p>
+
+      <button onclick="showFinal()">
+        One More ❤️
+      </button>
+
+    </div>
+
+
+    <!-- FINAL PAGE -->
+    <div id="finalPage" class="hidden">
+
+      <div style="font-size:70px;">💖</div>
+
+      <h1 style="color:#e75480;">
+        Always You ❤️
+      </h1>
+
+      <p>
+        Enakku kovam varalaam,
+        sandhegam varalaam,
+        naan overthink pannalaam…
+        but at the end of everything,
+        <b>naan love panradhu unna dhaan. ❤️</b>
+      </p>
+
+      <p>
+        No more fighting… 🥺<br>
+        Konjam love mattum. ❤️
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    function showNext() {
+
+      document.getElementById("sorryPage")
+        .classList.add("hidden");
+
+      document.getElementById("lovePage")
+        .classList.remove("hidden");
+
+      createHearts(15);
+    }
+
+
+    function showFinal() {
+
+      document.getElementById("lovePage")
+        .classList.add("hidden");
+
+      document.getElementById("finalPage")
+        .classList.remove("hidden");
+
+      createHearts(30);
+    }
+
+
+    function createHearts(number) {
+
+      for (let i = 0; i < number; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating-heart";
+        heart.innerHTML = ["❤️","💕","💖","💗","💓"]
+          [Math.floor(Math.random() * 5)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+          (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
